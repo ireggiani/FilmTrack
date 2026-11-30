@@ -10,8 +10,8 @@
     "typecheck": "tsc -p frontend/jsconfig.json && tsc -p backend/jsconfig.json"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Ignacio Reggiani",
+  "license": "MIT",
   "type": "commonjs",
   "devDependencies": {
     "@types/express": "^5.0.6",

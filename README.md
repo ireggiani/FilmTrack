@@ -79,3 +79,7 @@ backend/    Express API, Sequelize models and migrations
 docs/       Technical notes on the frontend and backend
 data/       Database, posters and backups (created on first run, not in git)
 ```
+
+## License
+
+[MIT](LICENSE)
