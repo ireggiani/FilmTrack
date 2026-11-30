@@ -13,8 +13,7 @@
 
 # Build output
 /frontend/dist
-/backend/public/assets
-/backend/public/index.html
+/backend/public/
 
 # Logs
 npm-debug.log*
