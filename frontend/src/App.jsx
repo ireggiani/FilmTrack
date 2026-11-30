@@ -22,6 +22,7 @@ import TooltipLayer from './components/ui/TooltipLayer';
 import DesktopIconGrid from './components/desktop/DesktopIconGrid';
 import DesktopContextMenu from './components/desktop/DesktopContextMenu';
 import { useWindows } from './components/desktop/useWindows';
+import WindowLoading from './components/desktop/WindowLoading';
 import './styles/desktop/_desktop-icons.scss';
 
 // Desktop icon choice, kept in this browser like the wallpaper. Unknown or
@@ -178,6 +179,24 @@ function App() {
   const handleNewNoteHandled = useCallback(() => setNewNoteRequested(false), []);
   const handleNewMovieHandled = useCallback(() => setNewMovieRequested(false), []);
 
+  // Fetch every window's code once the desktop has settled, so opening a
+  // window seldom waits for it (WindowLoading covers the times it does). One at
+  // a time, each in its own idle moment, so startup stays smooth.
+  useEffect(() => {
+    const whenIdle =
+      window.requestIdleCallback ?? ((cb) => setTimeout(cb, 200));
+    const cancelIdle = window.cancelIdleCallback ?? clearTimeout;
+    let handle;
+    let i = 0;
+    const next = () => {
+      if (i >= WINDOWS.length) return;
+      WINDOWS[i++].component.preload().catch(() => {}); // retried on open
+      handle = whenIdle(next);
+    };
+    handle = whenIdle(next);
+    return () => cancelIdle(handle);
+  }, []);
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -279,10 +298,13 @@ function App() {
           a dragged window inside it. See .window-area in globals.scss. */}
       <div className="window-area" onMouseDownCapture={handleWindowPress}>
         {shownWindows.map(
-          ({ id, icon, component }) => {
+          ({ id, title, icon, component }) => {
             const Window = component;
             return (
-              <Suspense key={id} fallback={<div>Loading...</div>}>
+              <Suspense
+                key={id}
+                fallback={<WindowLoading title={title} icon={icon} />}
+              >
                 <Window
                   isOpen
                   isMinimized={windows[id].minimized}

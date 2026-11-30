@@ -17,6 +17,11 @@ import HelpIcon from '../assets/icons/help.png?icon';
 import DesktopIconsIcon from '../assets/icons/desktop-icons.png?icon';
 import { iconSrc } from './icons';
 
+// A lazy() component that can also be fetched ahead of time with .preload():
+// App.jsx preloads every window once the desktop is idle, so opening one
+// rarely has to wait for its code.
+const lazyWindow = (load) => Object.assign(lazy(load), { preload: load });
+
 // Everything App.jsx needs to run a window: `component` is what it renders, and
 // `focusSelector` is a field to put the cursor in whenever the window is focused.
 // Props only one window takes go in windowProps in App.jsx.
@@ -25,102 +30,102 @@ export const WINDOWS = [
     id: 'movies',
     title: 'Movies Collection',
     icon: iconSrc(MoviesIcon),
-    component: lazy(() => import('../components/movies/MoviesWindow')),
+    component: lazyWindow(() => import('../components/movies/MoviesWindow')),
   },
   {
     id: 'series',
     title: 'Series Collection',
     icon: iconSrc(SeriesIcon),
-    component: lazy(() => import('../components/series/SeriesWindow')),
+    component: lazyWindow(() => import('../components/series/SeriesWindow')),
   },
   {
     id: 'genres',
     title: 'Genres Manager',
     icon: iconSrc(GenresIcon),
-    component: lazy(() => import('../components/lookups/GenresWindow')),
+    component: lazyWindow(() => import('../components/lookups/GenresWindow')),
     focusSelector: '#genreName',
   },
   {
     id: 'directors',
     title: 'Directors Manager',
     icon: iconSrc(DirectorsIcon),
-    component: lazy(() => import('../components/lookups/DirectorsWindow')),
+    component: lazyWindow(() => import('../components/lookups/DirectorsWindow')),
     focusSelector: '#directorName',
   },
   {
     id: 'actors',
     title: 'Actors Manager',
     icon: iconSrc(ActorsIcon),
-    component: lazy(() => import('../components/lookups/ActorsWindow')),
+    component: lazyWindow(() => import('../components/lookups/ActorsWindow')),
     focusSelector: '#actorName',
   },
   {
     id: 'countries',
     title: 'Countries Manager',
     icon: iconSrc(CountriesIcon),
-    component: lazy(() => import('../components/lookups/CountriesWindow')),
+    component: lazyWindow(() => import('../components/lookups/CountriesWindow')),
     focusSelector: '#countryName',
   },
   {
     id: 'stats',
     title: 'Statistics',
     icon: iconSrc(StatsIcon),
-    component: lazy(() => import('../components/stats/StatsWindow')),
+    component: lazyWindow(() => import('../components/stats/StatsWindow')),
   },
   {
     id: 'backup',
     title: 'Backup & Restore',
     icon: iconSrc(BackupIcon),
-    component: lazy(() => import('../components/backup/BackupWindow')),
+    component: lazyWindow(() => import('../components/backup/BackupWindow')),
   },
   {
     id: 'wallpaper',
     title: 'Wallpaper Settings',
     icon: iconSrc(WallpaperIcon),
-    component: lazy(() => import('../components/wallpapers/WallpaperWindow')),
+    component: lazyWindow(() => import('../components/wallpapers/WallpaperWindow')),
     focusSelector: '.wallpaper-thumb.selected',
   },
   {
     id: 'desktopIcons',
     title: 'Desktop Icons',
     icon: iconSrc(DesktopIconsIcon),
-    component: lazy(() => import('../components/desktop/DesktopIconsWindow')),
+    component: lazyWindow(() => import('../components/desktop/DesktopIconsWindow')),
   },
   {
     id: 'calculator',
     title: 'Calculator',
     icon: iconSrc(CalculatorIcon),
-    component: lazy(() => import('../components/accessories/Calculator')),
+    component: lazyWindow(() => import('../components/accessories/Calculator')),
   },
   {
     id: 'calendar',
     title: 'Calendar',
     icon: iconSrc(CalendarIcon),
-    component: lazy(() => import('../components/accessories/Calendar')),
+    component: lazyWindow(() => import('../components/accessories/Calendar')),
   },
   {
     id: 'clock',
     title: 'Clock',
     icon: iconSrc(ClockIcon),
-    component: lazy(() => import('../components/accessories/Clock')),
+    component: lazyWindow(() => import('../components/accessories/Clock')),
   },
   {
     id: 'notepad',
     title: 'Notepad',
     icon: iconSrc(notepadIcon),
-    component: lazy(() => import('../components/accessories/Notepad')),
+    component: lazyWindow(() => import('../components/accessories/Notepad')),
   },
   {
     id: 'pairs',
     title: 'Poster Pairs',
     icon: iconSrc(PairsIcon),
-    component: lazy(() => import('../components/games/PairsGame')),
+    component: lazyWindow(() => import('../components/games/PairsGame')),
   },
   {
     id: 'help',
     title: 'FilmTrack Help',
     icon: iconSrc(HelpIcon),
-    component: lazy(() => import('../components/help/HelpWindow')),
+    component: lazyWindow(() => import('../components/help/HelpWindow')),
   },
   // Opened from the Movies Collection poster column — needs a target movie,
   // so it's excluded from the start menu (startMenu: false).
@@ -128,7 +133,7 @@ export const WINDOWS = [
     id: 'posterViewer',
     title: 'Poster Viewer',
     icon: iconSrc(MoviesIcon),
-    component: lazy(() => import('../components/movies/PosterViewerWindow')),
+    component: lazyWindow(() => import('../components/movies/PosterViewerWindow')),
     startMenu: false,
   },
 ];
